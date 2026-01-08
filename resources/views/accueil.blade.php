@@ -71,18 +71,15 @@
       <div class="container mx-auto px-4">
         <h3 class="text-2xl font-bold text-gray-900 mb-8">Cours populaires</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          @php
-          $tab = [1, 2, 3, 4, 5, 6]
-          @endphp
-          @foreach ($tab as $fois)
+          @foreach ($cours as $cour)
           <!-- Course Card  -->
           <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <div class="p-6">
               <div class="flex justify-between items-start mb-4">
-                <h4 class="text-lg font-semibold text-gray-900">Mathématiques Avancées({{ $fois }})</h4>
+                <h4 class="text-lg font-semibold text-gray-900">{{ $cour['titre'] }}</h4>
                 <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Nouveau</span>
               </div>
-              <p class="text-gray-600 mb-4">Apprenez les concepts fondamentaux des mathématiques</p>
+              <p class="text-gray-600 mb-4">{{$cour['description']}}</p>
               <div class="flex items-center justify-between">
                 <span class="text-yellow-500">⭐⭐⭐⭐☆</span>
                 <span class="text-gray-500">15h</span>

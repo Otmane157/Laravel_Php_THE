@@ -1,5 +1,4 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -8,8 +7,58 @@
     <title>Connexion - Plateforme Cours</title>
 </head>
 <body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-4">
+    
+    <!-- Message de succès - placé en haut à droite -->
+    @if(session('success'))
+    <div id="success-message" class="fixed top-4 right-4 z-50 animate-slide-in">
+        <div class="bg-green-50 border border-green-200 rounded-xl p-4 shadow-lg max-w-sm">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 mt-0.5">
+                    <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                        <i class="fas fa-check text-green-600"></i>
+                    </div>
+                </div>
+                <div class="ml-3 flex-1">
+                    <p class="font-medium text-green-800">Inscription réussie</p>
+                    <p class="text-green-600 text-sm mt-1">{{ session('success') }}</p>
+                </div>
+                <button onclick="closeMessage()" class="ml-4 text-green-400 hover:text-green-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function closeMessage() {
+            document.getElementById('success-message').style.display = 'none';
+        }
+        
+        setTimeout(() => {
+            const msg = document.getElementById('success-message');
+            if (msg) msg.style.display = 'none';
+        }, 5000);
+    </script>
 
-    <div class="w-full max-w-md">
+    <style>
+        .animate-slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+    @endif
+
+    <div class="w-full max-w-md mt-1">
         <!-- Card -->
         <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
             <!-- Header -->
@@ -24,23 +73,6 @@
             <!-- Formulaire -->
             <form method="POST" action="{{ route('utilisateurs.Authentification') }}" class="p-6 md:p-8">
                 @csrf
-                @if(session('success'))
-                    <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                            <span class="text-green-700 font-medium">{{ session('success') }}</span>
-                        </div>
-                    </div>
-                @endif
-                @if(session('erreur'))
-                    <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-red-500 mr-2"></i>
-                            <span class="text-red-700 font-medium">{{ session('erreur') }}</span>
-                        </div>
-                    </div>
-                @endif
-
                 <!-- Champ Email -->
                 <div class="mb-6">
                     <label for="email" class="block text-sm font-medium text-gray-700 mb-2">

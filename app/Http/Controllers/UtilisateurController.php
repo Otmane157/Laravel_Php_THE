@@ -39,12 +39,14 @@ class UtilisateurController extends Controller
                 ->exists();
         if($Check) {
             $info = DB::table('utilisateurs')->where('email', "=", $request->input('email'))->get();
+            // Utilisateur::find($info[0]->id)->update(['is_active' => true]);
             Session::put('Id_Currente_User', $info[0]->id);
+
             switch ($request->input('role')) {
                 case 'admin':
                     return redirect()->route('admin.dashboard');
                 case 'prof':
-                    return redirect()->route('AccesEnseigiant');
+                    return redirect()->route('Enseignant.Profile');
                 case 'etudiant':
                     return redirect()->route('Etudiant.Profile');
                 default:    

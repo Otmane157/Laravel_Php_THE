@@ -64,14 +64,64 @@
                 <h1 class="text-3xl font-bold text-gray-800">Mon Profil</h1>
                 <p class="text-gray-600">Gérez vos informations personnelles</p>
             </div>
+        <!-- Contenu principal -->
+        <div class="flex-1 p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Mon Profil</h1>
+                <p class="text-gray-600">Gérez vos informations personnelles</p>
+            </div>
+
+            {{-- Alert --}}
             @if(session('Alert'))
-                <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                    <div class="flex items-center">
-                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                        <span class="text-green-700 font-medium">{{ session('Alert') }}</span>
+            <div id="success-message" class="fixed top-4 right-4 z-50 animate-slide-in">
+                <div class="bg-green-50 border border-green-200 rounded-xl p-4 shadow-lg max-w-sm">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-0.5">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                        </div>
+                        <div class="ml-3 flex-1">
+                            <p class="font-medium text-green-800">Modification réussie</p>
+                            <p class="text-green-600 text-sm mt-1">{{ session('Alert') }}</p>
+                        </div>
+                        <button onclick="closeMessage()" class="ml-4 text-green-400 hover:text-green-600">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </div>
                 </div>
-            @endif
+            </div>
+            
+            {{-- Fin Alert  --}}
+        <script>
+            function closeMessage() {
+                document.getElementById('success-message').style.display = 'none';
+            }
+            
+            setTimeout(() => {
+                const msg = document.getElementById('success-message');
+                if (msg) msg.style.display = 'none';
+            }, 5000);
+        </script>
+
+        <style>
+            .animate-slide-in {
+                animation: slideIn 0.3s ease-out;
+            }
+            
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+        </style>
+        @endif
 
             <!-- Formulaire de profil -->
             <div class="bg-white rounded-xl shadow">

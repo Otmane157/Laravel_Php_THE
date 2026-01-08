@@ -57,39 +57,14 @@
     <section class="py-12">
       <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          @php
-          $categories = [
-            ['nom' => 'Informatique & Tech', 'cours' => 45, 'icon' => 'fas fa-laptop-code', 'color' => 'blue'],
-            ['nom' => 'Sciences & Mathématiques', 'cours' => 32, 'icon' => 'fas fa-flask', 'color' => 'green'],
-            ['nom' => 'Langues', 'cours' => 28, 'icon' => 'fas fa-language', 'color' => 'yellow'],
-            ['nom' => 'Design & Créativité', 'cours' => 24, 'icon' => 'fas fa-palette', 'color' => 'pink'],
-            ['nom' => 'Business & Management', 'cours' => 36, 'icon' => 'fas fa-chart-line', 'color' => 'purple'],
-            ['nom' => 'Santé & Bien-être', 'cours' => 19, 'icon' => 'fas fa-heartbeat', 'color' => 'red'],
-            ['nom' => 'Arts & Musique', 'cours' => 21, 'icon' => 'fas fa-music', 'color' => 'indigo'],
-            ['nom' => 'Développement Personnel', 'cours' => 26, 'icon' => 'fas fa-brain', 'color' => 'teal'],
-            ['nom' => 'Marketing Digital', 'cours' => 30, 'icon' => 'fas fa-bullhorn', 'color' => 'orange'],
-          ];
-          @endphp
+
           
           @foreach ($categories as $categorie)
-          @php
-          $colors = [
-            'blue' => 'bg-blue-100 text-blue-600',
-            'green' => 'bg-green-100 text-green-600',
-            'yellow' => 'bg-yellow-100 text-yellow-600',
-            'pink' => 'bg-pink-100 text-pink-600',
-            'purple' => 'bg-purple-100 text-purple-600',
-            'red' => 'bg-red-100 text-red-600',
-            'indigo' => 'bg-indigo-100 text-indigo-600',
-            'teal' => 'bg-teal-100 text-teal-600',
-            'orange' => 'bg-orange-100 text-orange-600',
-          ];
-          @endphp
           
           <a href="/cours" class="block">
             <div class="bg-white rounded-xl shadow-md p-8 hover:shadow-xl transition duration-300 hover:scale-[1.02]">
               <div class="flex items-start justify-between mb-6">
-                <div class="p-4 {{ $colors[$categorie['color']] }} rounded-lg">
+                <div class="p-4 {{ $categorie['colour'] }} rounded-lg">
                   <i class="{{ $categorie['icon'] }} text-2xl"></i>
                 </div>
                 <span class="text-gray-500 text-sm">{{ $categorie['cours'] }} cours</span>
@@ -97,7 +72,7 @@
               
               <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $categorie['nom'] }}</h3>
               <p class="text-gray-600 mb-4">
-                Explorez notre collection complète de cours dans cette catégorie.
+                {{$categorie['description']}}
               </p>
               
               <div class="flex items-center text-blue-600 font-medium">

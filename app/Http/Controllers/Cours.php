@@ -35,7 +35,7 @@ class Cours extends Controller
     {
         // var_dump($request->all());
         coursModel::create($request->all());
-        return redirect()->route('AccesAdmin')->with('SuccesC', 'Le cours a été ajouté avec succès.');
+        return redirect()->route('admin.dashboard')->with('SuccesC', 'Le cours a été ajouté avec succès.');
     }
 
     /**

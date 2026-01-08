@@ -51,19 +51,6 @@
     <section class="py-12">
       <div class="container mx-auto px-4">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          @php
-          $cours = [
-            ['code' => 'MAT101', 'titre' => 'Mathématiques Avancées', 'categorie' => 'Sciences', 'note' => 4.5, 'duree' => '15h', 'prix' => 'Gratuit'],
-            ['code' => 'INF202', 'titre' => 'Programmation Web Laravel', 'categorie' => 'Informatique', 'note' => 4.8, 'duree' => '20h', 'prix' => '199 DH'],
-            ['code' => 'PHY103', 'titre' => 'Physique Quantique', 'categorie' => 'Sciences', 'note' => 4.3, 'duree' => '12h', 'prix' => '149 DH'],
-            ['code' => 'ANG104', 'titre' => 'Anglais Technique', 'categorie' => 'Langues', 'note' => 4.6, 'duree' => '18h', 'prix' => 'Gratuit'],
-            ['code' => 'ECO105', 'titre' => 'Économie Numérique', 'categorie' => 'Économie', 'note' => 4.4, 'duree' => '14h', 'prix' => '179 DH'],
-            ['code' => 'DES106', 'titre' => 'Design UI/UX', 'categorie' => 'Design', 'note' => 4.7, 'duree' => '16h', 'prix' => '229 DH'],
-            ['code' => 'MAR107', 'titre' => 'Marketing Digital', 'categorie' => 'Marketing', 'note' => 4.5, 'duree' => '22h', 'prix' => '249 DH'],
-            ['code' => 'DEV108', 'titre' => 'Développement Mobile', 'categorie' => 'Informatique', 'note' => 4.8, 'duree' => '25h', 'prix' => '299 DH'],
-            ['code' => 'GES109', 'titre' => 'Gestion de Projet', 'categorie' => 'Management', 'note' => 4.6, 'duree' => '18h', 'prix' => '199 DH'],
-          ];
-          @endphp
           
           @foreach ($cours as $c)
           <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition duration-300">

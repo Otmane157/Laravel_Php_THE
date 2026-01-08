@@ -16,4 +16,11 @@ class Categories extends Model
         'status',
     ];
     protected $guarded = ['id'];
+
+    // Les relation entre eux
+    public function cours()
+    {
+        return $this->hasMany(Cours::class, 'categorie', 'code');
+    }
+
 }

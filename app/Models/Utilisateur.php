@@ -20,4 +20,22 @@ class Utilisateur extends Model
         'id',
         'is_active'
     ];
+    // Les relation entre eux
+    public function coursEnseignes()
+    {
+        return $this->hasMany(Cours::class, 'enseignant', 'email')
+                    ->where('role', 'prof');
+    }
+
+    public function inscriptions()
+    {
+        return $this->hasMany(Inscription::class, 'etudiantId')
+                    ->where('role', '=', 'etudiant');
+    }
+
+    public function coursInscrits()
+    {
+        return $this->belongsToMany(Cours::class, 'inscriptions', 'etudiantId', 'coursId');
+                    // ->withPivot('dateInscription');
+    }
 }

@@ -4,15 +4,22 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UtilisateurController;
 use App\Http\Controllers\Cours;
 use App\Http\Controllers\Categories;
+use App\Http\Controllers\EnseignantController;
 use App\Http\Controllers\EtudiantController;
 use App\Http\Controllers\InscriptionController;
 
-Route::get('/', function () {
-    return view('accueil');
+Route::get('/', [InscriptionController::class, 'Accueil']);
+Route::get('/cours', [InscriptionController::class, 'CoursAcces']);
+Route::get('/categories', [InscriptionController::class, 'CategoriesAcces']);
+
+// pour Tous
+
+Route::get('/apropos', function () {
+    return view('tous.apropose');
 });
 
-Route::get('/test', function () {
-    return view('test2');
+Route::get('/contact', function () {
+    return view('tous.contacts');
 });
 
 
@@ -28,9 +35,13 @@ Route::get('/admin/Enseignant',[UtilisateurController::class, "Enseignant"])->na
 Route::get('/admin/Cours',[UtilisateurController::class, "Cours"])->name('admin.Cours');
 Route::get('/admin/Categories',[UtilisateurController::class, "Categories"])->name('admin.Categories');
 // Enseigiant
-Route::get('/Enseigiant',function() {
+Route::get('/Enseignant',function() {
     return view('enseigant.dashboard');
 })->name('AccesEnseigiant');
+Route::get('/Enseignant/Profile',[EnseignantController::class, 'profile'])->name('Enseignant.Profile');
+Route::put('/Enseignant/Profile',[EnseignantController::class, 'profileUpdate'])->name('Enseignant.Profile.miseAjour');
+Route::get('/Enseignant/MesCours',[EnseignantController::class, 'MesCours'])->name('Enseignant.MesCours');
+Route::get('/Enseignant/List/Etudiants/{coursId}',[EnseignantController::class, 'ListEtud'])->name('Enseignant.ListEtud');
 // Etudiant
 Route::get('/Etudiant/Profile',[EtudiantController::class, 'profile'])->name('Etudiant.Profile');
 Route::put('/Etudiant/Profile',[EtudiantController::class, 'profileUpdate'])->name('Etudiant.Profile.miseAjour');
@@ -39,28 +50,6 @@ Route::get('/Etudiant/TousCours',[EtudiantController::class, 'TousCours'])->name
 //Inscription
 Route::post('/Etudiant/Inscription',[InscriptionController::class, 'store'])->name('Inscription');
 
-
-
-
-
-
-
-// pour Tous
-Route::get('/cours', function () {
-    return view('tous.cours');
-});
-
-Route::get('/categories', function () {
-    return view('tous.categorie');
-});
-
-Route::get('/apropos', function () {
-    return view('tous.apropose');
-});
-
-Route::get('/contact', function () {
-    return view('tous.contacts');
-});
 
 // cours
 Route::post('/cours/store', [Cours::class, 'store']);

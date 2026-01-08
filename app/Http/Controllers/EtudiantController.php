@@ -16,15 +16,19 @@ class EtudiantController extends Controller
     function profileUpdate(Request $request) {
         $Informations = Utilisateur::find(Session::get('Id_Currente_User'));
         Utilisateur::find(Session::get('Id_Currente_User'))->update($request->all());
-        return redirect()->route('Etudiant.Profile')->with('Alert',"operation Terminé!")->with('information', $Informations);
+        return redirect()->route('Etudiant.Profile')->with('Alert',"Les modifications ont été enregistrées avec succès")->with('information', $Informations);
     }
-    function MesCours(Request $request) {
         
-        $Informations = Utilisateur::find(Session::get('Id_Currente_User'));
-        $cours = Cours::orderBy('created_at', 'desc')->paginate(9);
-        return view('etudiant.MesCours',["information"=>$Informations, "cours"=>$cours]);
+    function MesCours(Request $request) {
+    $Informations = Utilisateur::find(Session::get('Id_Currente_User'));
+    $cours = $Informations->coursInscrits()->paginate(10);
+    return view('etudiant.MesCours', [
+        "information" => $Informations, 
+        "cours" => $cours
+    ]);
     }
-    function TousCours(Request $request) {
+    
+    function TousCours() {
         $Informations = Utilisateur::find(Session::get('Id_Currente_User'));
         $cours = Cours::orderBy('created_at', 'desc')->paginate(9);
         return view('etudiant.TousCours', ["information"=>$Informations, "cours"=>$cours]);

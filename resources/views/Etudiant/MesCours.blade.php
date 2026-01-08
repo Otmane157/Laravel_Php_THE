@@ -38,13 +38,13 @@
                     </li>
                     <li>
                         <a href="{{route('Etudiant.MesCours')}}"
-                            class="flex items-center p-3 rounded-lg hover:bg-gray-700">
+                            class="flex items-center p-3 rounded-lg bg-blue-600">
                             <i class="fas fa-book w-6"></i>
                             <span class="ml-3">Mes Cours Inscrits</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{route('Etudiant.TousCours')}}" class="flex items-center p-3 rounded-lg bg-blue-600">
+                        <a href="{{route('Etudiant.TousCours')}}" class="flex items-center p-3 rounded-lg hover:bg-gray-700">
                             <i class="fas fa-list w-6"></i>
                             <span class="ml-3">Tous les Cours</span>
                         </a>
@@ -60,20 +60,75 @@
                 </div>
             </nav>
         </div>
-
-        @if(session('Inscription'))
-            <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
-                <div class="flex items-center">
-                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
-                    <span class="text-green-700 font-medium">{{ session('Inscription') }}</span>
-                </div>
+        <!-- Contenu principal -->
+        <div class="flex-1 p-8">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-800">Tous les Cours</h1>
+                <p class="text-gray-600">Découvrez et inscrivez-vous à de nouveaux cours</p>
             </div>
-        @endif
 
+            <!-- Grille des cours -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($cours as $coursItem)
+                    <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300">
+                        <div class="p-6">
+                            <!-- En-tête du cours -->
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium">
+                                        {{ $coursItem->categorie }}
+                                    </span>
+                                    <h3 class="text-lg font-bold mt-2">{{ $coursItem->code }}</h3>
+                                    <p class="text-gray-700 font-medium">{{ $coursItem->titre }}</p>
+                                </div>
+                                <div class="text-right">
+                                    @if($coursItem->prix == 0)
+                                        <p class="text-lg font-bold text-green-600">Gratuit</p>
+                                    @else
+                                        <p class="text-lg font-bold text-blue-600">
+                                            {{ number_format($coursItem->prix, 0, ',', ' ') }} DH</p>
+                                    @endif
+                                </div>
+                            </div>
 
+                            <!-- Description -->
+                            <p class="text-gray-500 text-sm mb-4 line-clamp-2">
+                                {{ Str::limit($coursItem->description, 100) }}
+                            </p>
 
+                            <!-- Informations détaillées -->
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="fas fa-chalkboard-teacher text-blue-500 w-5"></i>
+                                    <span class="ml-2">
 
-    </div>
+                                        Enseignant: {{ $coursItem->enseignantId ?? 'Non assigné' }}
+                                    </span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="fas fa-clock text-yellow-500 w-5"></i>
+                                    <span class="ml-2">{{ $coursItem->duree }} heures</span>
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <i class="fas fa-star text-yellow-400 w-5"></i>
+                                    <span class="ml-2">Note: {{ $coursItem->note }}/5</span>
+                                </div>
+                            </div>
+
+                            <!-- Boutons d'action -->
+                            <div class="flex space-x-3">
+                                <button onclick="showDetails('{{ $coursItem->code }}', '{{ $coursItem->titre }}')"
+                                    class="flex-1 border border-blue-600 text-blue-600 py-2 rounded-lg hover:bg-blue-50 font-medium">
+                                    <i class="fas fa-info-circle mr-2"></i>
+                                    Détails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
 
 
 </body>

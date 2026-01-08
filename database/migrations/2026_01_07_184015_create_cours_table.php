@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('cours', function (Blueprint $table) {
             $table->id();
-            $table->string('code', 20)->unique();
-            $table->string('titre', 20);
-            $table->string('categorie', 20);
-            $table->string('duree', 20);
+            $table->string('code', 50)->unique();
+            $table->string('titre', 50);
+            $table->string('categorie', 50);
+            $table->string('duree', 50);
             $table->float('prix');
             $table->integer('note');
             $table->unsignedBigInteger('enseignantId');

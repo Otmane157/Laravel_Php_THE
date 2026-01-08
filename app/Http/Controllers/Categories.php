@@ -29,7 +29,7 @@ class Categories extends Controller
     public function store(Request $request)
     {
         CategiriesM::create($request->all());
-        return redirect()->route('AccesAdmin')->with('SuccesC', 'Cette categorie a été ajouté avec succès.');
+        return redirect()->route(route: 'admin.dashboard')->with('SuccesC', 'Cette categorie a été ajouté avec succès.');
 
     }
 

@@ -19,4 +19,30 @@ class Cours extends Model
         'enseignantId'
     ];
     protected $guarded = ['id'];
+
+    // Relation avec l'enseignant
+    public function enseignant()
+    {
+        return $this->belongsTo(Utilisateur::class, 'enseignantId', 'id')
+                    ->where('role', 'prof');
+    }
+
+    // Relation avec les inscriptions
+    public function inscriptions()
+    {
+        return $this->hasMany(Inscription::class, 'coursId', 'id');
+    }
+
+    // Relation avec les étudiants via les inscriptions
+    public function etudiants()
+    {
+        return $this->belongsToMany(
+            Utilisateur::class, 
+            'inscriptions',  // Table pivot
+            'coursId',       
+            'etudiantId'     
+        )
+        ->where('role', 'etudiant')
+        ->withPivot('dateInscription');
+    }
 }

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Categories;
+use App\Models\Cours;
 use App\Models\Inscription;
 use Illuminate\Http\Request;
 
@@ -13,6 +15,21 @@ class InscriptionController extends Controller
     public function index()
     {
         //
+    }
+    public function Accueil()
+    {
+        $cours = Cours::limit(10)->get();
+        return view('accueil', ['cours' => $cours]);
+    }
+    public function CoursAcces()
+    {
+        $cours = Cours::all();
+        return view('tous.cours', ['cours' => $cours]);
+    }
+    public function CategoriesAcces()
+    {
+        $categories = Categories::all();
+        return view('tous.categorie', ['categories' => $categories]);
     }
 
     /**
