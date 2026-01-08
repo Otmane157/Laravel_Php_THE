@@ -5,6 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\Utilisateur;
+use App\Models\Cours;
+use App\Models\Categories;
+use Illuminate\Support\Facades\Session;
+
 class UtilisateurController extends Controller
 {
     /**
@@ -34,15 +38,15 @@ class UtilisateurController extends Controller
                 ->where('role',"=", $request->input('role'))
                 ->exists();
         if($Check) {
+            $info = DB::table('utilisateurs')->where('email', "=", $request->input('email'))->get();
+            Session::put('Id_Currente_User', $info[0]->id);
             switch ($request->input('role')) {
                 case 'admin':
-                    return redirect()->route('AccesAdmin');
+                    return redirect()->route('admin.dashboard');
                 case 'prof':
-                    echo "prof";  
-                    break;                
+                    return redirect()->route('AccesEnseigiant');
                 case 'etudiant':
-                    echo "etudiant";  
-                    break;                
+                    return redirect()->route('Etudiant.Profile');
                 default:    
                      return redirect()->to(url()->current())->with('erreur', 'Role Not existe!');
             }
@@ -59,6 +63,23 @@ class UtilisateurController extends Controller
         Utilisateur::create($request->all());
         return redirect()->route('utilisateurs.signIn')->with('success', "Utilisateur cree avec success!");
         // var_dump($request->all());
+    }
+
+    public function Etudiant(){
+        $Etudiants = Utilisateur::all()->where('role', '=', 'etudiant');
+        return view('admin.etudiant', ['Lists' => $Etudiants]);
+    }
+    public function Enseignant(){
+        $Enseignant = Utilisateur::all()->where('role', '=', 'prof');
+        return view('admin.enseignant', ['Lists' => $Enseignant]);
+    }
+    public function Cours(){
+        $Cours = Cours::all();
+        return view('admin.cours', ['Lists' => $Cours]);
+    }
+    public function Categories(){
+        $Categories = Categories::all();
+        return view('admin.categorie', ['Lists' => $Categories]);
     }
 
     /**

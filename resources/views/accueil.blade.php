@@ -22,11 +22,11 @@
 
         <!-- Navigation Desktop -->
         <nav class="hidden md:flex items-center space-x-8">
-          <a href="#" class="text-blue-600 font-medium border-b-2 border-blue-600 pb-1">Accueil</a>
-          <a href="/test" class="text-gray-600 hover:text-blue-600 transition">Cours</a>
-          <a href="#" class="text-gray-600 hover:text-blue-600 transition">Catégories</a>
-          <a href="#" class="text-gray-600 hover:text-blue-600 transition">À propos</a>
-          <a href="#" class="text-gray-600 hover:text-blue-600 transition">Contact</a>
+          <a href="/" class="text-blue-600 font-medium border-b-2 border-blue-600 pb-1">Accueil</a>
+          <a href="/cours" class="text-gray-600 hover:text-blue-600 transition">Cours</a>
+          <a href="categories" class="text-gray-600 hover:text-blue-600 transition">Catégories</a>
+          <a href="/apropos" class="text-gray-600 hover:text-blue-600 transition">À propos</a>
+          <a href="/contact" class="text-gray-600 hover:text-blue-600 transition">Contact</a>
         </nav>
 
         <!-- Actions -->
@@ -71,11 +71,15 @@
       <div class="container mx-auto px-4">
         <h3 class="text-2xl font-bold text-gray-900 mb-8">Cours populaires</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Course Card 1 -->
+          @php
+          $tab = [1, 2, 3, 4, 5, 6]
+          @endphp
+          @foreach ($tab as $fois)
+          <!-- Course Card  -->
           <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <div class="p-6">
               <div class="flex justify-between items-start mb-4">
-                <h4 class="text-lg font-semibold text-gray-900">Mathématiques Avancées</h4>
+                <h4 class="text-lg font-semibold text-gray-900">Mathématiques Avancées({{ $fois }})</h4>
                 <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded">Nouveau</span>
               </div>
               <p class="text-gray-600 mb-4">Apprenez les concepts fondamentaux des mathématiques</p>
@@ -83,12 +87,12 @@
                 <span class="text-yellow-500">⭐⭐⭐⭐☆</span>
                 <span class="text-gray-500">15h</span>
               </div>
-              <button class="w-full mt-4 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
-                Voir le cours
+              <button  class="w-full mt-4  bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                <a href="{{route('utilisateurs.signIn')}}">Voir le cours</a> 
               </button>
             </div>
           </div>
-          <!-- Add more course cards... -->
+          @endforeach
         </div>
       </div>
     </section>
